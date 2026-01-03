@@ -1,0 +1,140 @@
+/* Global */
+* {
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu;
+}
+
+body {
+    background: #f4f6f8;
+    margin: 0;
+    padding: 40px;
+    color: #333;
+}
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* Errors */
+.errors {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+/* Form */
+.task-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.task-form input,
+.task-form select,
+.task-form button {
+    padding: 6px 8px;
+    font-size: 0.9em;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.task-form button {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.task-form button:hover {
+    background: #1e40af;
+}
+
+/* Table */
+.task-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+
+.task-table th,
+.task-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.task-table th {
+    background: #f1f5f9;
+    color: #555;
+}
+
+.task-table tr:hover {
+    background: #f8fafc;
+}
+
+.muted {
+    color: #6b7280;
+}
+
+/* Pill wrapper (THIS is what gets colored) */
+.pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* Make select transparent */
+.pill select {
+    border: none;
+    background: transparent;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+}
+
+/* Priority colors */
+.priority.low {
+    background: #e5f0ff;
+    color: #1e3a8a;
+}
+
+.priority.medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.priority.high {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Status colors */
+.status.pending {
+    background: #fde68a;
+    color: #92400e;
+}
+
+.status.completed {
+    background: #bbf7d0;
+    color: #166534;
+}
+
+/* Delete button */
+button.danger {
+    background: none;
+    border: none;
+    color: #dc2626;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+button.danger:hover {
+    color: #991b1b;
+}
