@@ -1,59 +1,170 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Task Manager – Laravel Application
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A simple task management web application built with **Laravel**, **PHP**, and **MySQL**.  
+The application allows users to create, update, and manage tasks with priorities and statuses using a clean, inline user interface.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🛠 Tech Stack
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **PHP** 8.2+
+- **Laravel** 11 / 12
+- **MySQL** (via XAMPP / phpMyAdmin)
+- **Blade** templating
+- **Eloquent ORM**
+- **HTML & CSS** (no frontend frameworks)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## ✨ Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- Create new tasks
+- Update task **priority** (Low / Medium / High)
+- Update task **status** (Pending / Completed)
+- Delete tasks
+- Inline editing using dropdowns
+- Color-coded priority and status
+- Clean, compact table-based UI
+- Server-side validation
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 📂 Project Structure (Key Parts)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```
 
-### Premium Partners
+app/
+└── Http/Controllers/TaskController.php
+app/
+└── Models/Task.php
+database/
+└── migrations/
+resources/
+└── views/tasks/index.blade.php
+public/
+└── css/app.css
+routes/
+└── web.php
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+````
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## ⚙️ Setup Instructions
 
-## Code of Conduct
+### 1️⃣ Clone the Repository
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+git clone <repository-url>
+cd task-manager
+````
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 2️⃣ Install Dependencies
 
-## License
+```bash
+composer install
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+### 3️⃣ Environment Configuration
+
+Copy the example environment file:
+
+```bash
+cp .env.example .env
+```
+
+Generate application key:
+
+```bash
+php artisan key:generate
+```
+
+---
+
+### 4️⃣ Database Setup (MySQL)
+
+1. Start **MySQL** from XAMPP
+2. Open phpMyAdmin:
+
+   ```
+   http://localhost/phpmyadmin
+   ```
+3. Create a database named:
+
+   ```
+   task_manager
+   ```
+
+Update `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=task_manager
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Clear config cache:
+
+```bash
+php artisan config:clear
+```
+
+---
+
+### 5️⃣ Run Migrations
+
+```bash
+php artisan migrate
+```
+
+---
+
+### 6️⃣ Start the Development Server
+
+```bash
+php artisan serve
+```
+
+Open in browser:
+
+```
+http://127.0.0.1:8000
+```
+
+---
+
+## 🖥 Usage
+
+* Add a task using the form at the top
+* Change **priority** or **status** using dropdowns
+* Changes are saved automatically
+* Delete tasks using the delete icon
+
+---
+
+## 🧠 Design Decisions
+
+* **Inline updates** reduce navigation and improve usability
+* **Dropdowns** prevent invalid input
+* **Color-coding** improves visual clarity
+* **No JavaScript frameworks** to keep the project simple and focused
+* **RESTful routes** with proper HTTP verbs
+
+---
+
+## 🚀 Possible Improvements
+
+* User authentication
+* Task filtering and sorting
+* Pagination
+* API endpoints
+* Dark mode
+
+---
